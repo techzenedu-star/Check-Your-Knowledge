@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Your Knowledge - Tech Zen IT Computer Class</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #070d1f;
+      --card: rgba(15, 23, 42, 0.85);
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.18), transparent 45%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 26px 16px 10px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #818cf8, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 0 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= WELCOME / TECH LANDING SCREEN ================= */
+    .welcome-card {
+      text-align: center;
+      padding: 42px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .hero-icon-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.28), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.22);
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .welcome-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .welcome-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .tech-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .stat-box:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .go-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 52px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .go-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.52);
+      filter: brightness(1.08);
+    }
+
+    .go-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= TECH LOADING SCREEN ================= */
+    .loader-card {
+      text-align: center;
+      padding: 56px 28px;
+    }
+
+    .cyber-spinner {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 24px;
+    }
+
+    .cyber-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-top-color: #38bdf8;
+      border-right-color: #818cf8;
+      animation: spin 1s linear infinite;
+    }
+
+    .cyber-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-bottom-color: #4ade80;
+      border-left-color: #38bdf8;
+      animation: spinReverse 0.8s linear infinite;
+    }
+
+    .cyber-core {
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .loader-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .loader-status {
+      color: #7dd3fc;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      min-height: 22px;
+    }
+
+    .loader-bar-bg {
+      width: 100%;
+      max-width: 360px;
+      height: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #38bdf8, #4ade80);
+      transition: width 0.15s linear;
+    }
+
+    /* ================= LEVEL SELECTION CARDS ================= */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .level-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .level-card.unlocked:hover {
+      transform: translateY(-3px);
+      border-color: #818cf8;
+    }
+
+    .level-card.locked {
+      opacity: 0.6;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .badge-easy { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+    .badge-medium { background: rgba(217, 119, 6, 0.2); color: #fbbf24; }
+    .badge-hard { background: rgba(220, 38, 38, 0.2); color: #f87171; }
+
+    .level-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .level-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .status-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .status-passed { color: #4ade80; }
+    .status-locked { color: #94a3b8; }
+    .status-ready { color: #38bdf8; }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .btn-secondary {
+      background: var(--card-light);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #38bdf8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      border-color: #818cf8;
+      background: rgba(79, 70, 229, 0.15);
+    }
+
+    .option-btn.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ================= RESULT VIEW ================= */
+    .result-box {
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 6px solid var(--primary);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .score-circle.pass { border-color: var(--success); }
+    .score-circle.partial { border-color: var(--warning); }
+    .score-circle.fail { border-color: var(--danger); }
+
+    .score-percent {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .score-fraction {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .result-message {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .msg-pass { color: #4ade80; }
+    .msg-partial { color: #fbbf24; }
+    .msg-fail { color: #f87171; }
+
+    .result-sub {
+      color: var(--muted);
+      margin: 8px 0 22px;
+      font-size: 0.95rem;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    /* ================= ANSWER REVIEW ================= */
+    .review-section {
+      text-align: left;
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .review-item {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 4px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.wrong { border-left-color: var(--danger); }
+
+    .review-q {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .review-ans {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .text-green { color: #4ade80; font-weight: 600; }
+    .text-red { color: #f87171; font-weight: 600; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 18px 16px;
+      background: rgba(7, 13, 31, 0.9);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer strong {
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 560px) {
+      .welcome-title { font-size: 1.85rem; }
+      .card { padding: 22px 18px; }
+      .go-btn { width: 100%; padding: 15px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header" class="hidden">
+    <h1>Check Your Knowledge</h1>
+    <p>Basic of Computer Quiz &bull; Tech Zen IT Computer Class &bull; 30 Questions</p>
+  </header>
+
+  <main>
+    <!-- 1. TECH WELCOME / LANDING SCREEN -->
+    <section id="welcome-screen" class="card welcome-card">
+      <div class="tech-pill">
+        <span class="live-dot"></span>
+        Tech Zen IT Computer Class
+      </div>
+
+      <div class="hero-icon-wrap" aria-hidden="true">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+          <polyline points="8 9 6 11 8 13" stroke="#818cf8"></polyline>
+          <polyline points="16 9 18 11 16 13" stroke="#818cf8"></polyline>
+          <line x1="13" y1="8" x2="11" y2="14" stroke="#4ade80"></line>
+        </svg>
+      </div>
+
+      <h1 class="welcome-title">Check Your Knowledge</h1>
+      <p class="welcome-sub">
+        Test your Basic Computer &amp; Technical skills across 3 progressive levels. Complete each level with the required score to unlock the next challenge and qualify for the Tech Zen IT Computer Class!
+      </p>
+
+      <div class="tech-stats">
+        <div class="stat-box">
+          <div class="stat-label">Level 1 &bull; Easy</div>
+          <div class="stat-value">10 Questions</div>
+          <div class="stat-desc">Pass Mark: 80%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Level 2 &bull; Medium</div>
+          <div class="stat-value">10 Questions</div>
+          <div class="stat-desc">Pass Mark: 60%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Level 3 &bull; Technical</div>
+          <div class="stat-value">10 Questions</div>
+          <div class="stat-desc">Pass Mark: 50%</div>
+        </div>
+      </div>
+
+      <button id="go-btn" class="go-btn">
+        GO!!
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 2. TECH LOADING SCREEN -->
+    <section id="loader-screen" class="card loader-card hidden">
+      <div class="cyber-spinner">
+        <div class="cyber-ring"></div>
+        <div class="cyber-ring-inner"></div>
+        <div id="loader-percent" class="cyber-core">0%</div>
+      </div>
+      <div class="loader-title">Launching Computer Quiz...</div>
+      <div id="loader-status" class="loader-status">Initializing Tech Environment...</div>
+      <div class="loader-bar-bg">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+    </section>
+
+    <!-- 3. LEVEL SELECTION DASHBOARD -->
+    <section id="home-screen" class="card hidden">
+      <h2>Select a Level</h2>
+      <p style="color: var(--muted); margin-top: 6px; font-size: 0.93rem;">
+        Pass each level with the required score to unlock the next challenge. Scores are displayed immediately after completing all 10 questions of a level.
+      </p>
+
+      <div class="levels-grid" id="levels-grid"></div>
+    </section>
+
+    <!-- 4. QUIZ SCREEN -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-header">
+        <div>
+          <span id="quiz-level-badge" class="badge badge-easy">Level 1</span>
+          <h3 id="quiz-level-title" style="display:inline-block; margin-left:8px;">Easy</h3>
+        </div>
+        <div id="question-counter" style="color: var(--muted); font-weight: 600;">
+          Question 1 / 10
+        </div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <div id="question-text" class="question-text"></div>
+      <div id="options-list" class="options-list"></div>
+
+      <div class="quiz-footer">
+        <button id="quit-btn" class="btn btn-secondary">All Levels</button>
+        <button id="next-btn" class="btn" disabled>Next Question</button>
+      </div>
+    </section>
+
+    <!-- 5. RESULT SCREEN -->
+    <section id="result-screen" class="card hidden">
+      <div class="result-box">
+        <span id="result-level-badge" class="badge">Level 1 Result</span>
+        <div id="score-circle" class="score-circle">
+          <div id="score-percent" class="score-percent">0%</div>
+          <div id="score-fraction" class="score-fraction">0 / 10</div>
+        </div>
+        <div id="result-message" class="result-message"></div>
+        <p id="result-sub" class="result-sub"></p>
+
+        <div class="result-actions">
+          <button id="next-level-btn" class="btn btn-success hidden">Proceed to Next Level &rarr;</button>
+          <button id="retry-level-btn" class="btn">Retry Level</button>
+          <button id="toggle-review-btn" class="btn btn-secondary">Review Answers</button>
+          <button id="home-btn" class="btn btn-secondary">All Levels</button>
+        </div>
+
+        <div id="review-section" class="review-section hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Created and Designed by <strong>Abhrajyoti Dutta</strong>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        level: 1,
+        name: "Level 1: Easy",
+        badgeClass: "badge-easy",
+        passPercent: 80,
+        description: "Fundamental computer concepts, hardware devices, and everyday shortcuts. Score at least 80% (8/10) to unlock Level 2.",
+        questions: [
+          {
+            q: "What does CPU stand for?",
+            options: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Central Processor Utility"],
+            answer: 1
+          },
+          {
+            q: "Which of the following is considered the 'brain' of the computer?",
+            options: ["Monitor", "Keyboard", "CPU", "Mouse"],
+            answer: 2
+          },
+          {
+            q: "Which of these is an input device?",
+            options: ["Printer", "Speaker", "Monitor", "Keyboard"],
+            answer: 3
+          },
+          {
+            q: "What does RAM stand for?",
+            options: ["Random Access Memory", "Read Access Memory", "Run Active Memory", "Rapid Action Memory"],
+            answer: 0
+          },
+          {
+            q: "Which of the following is an output device?",
+            options: ["Scanner", "Microphone", "Monitor", "Webcam"],
+            answer: 2
+          },
+          {
+            q: "What is the shortcut key to copy selected text or files in Windows?",
+            options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+            answer: 2
+          },
+          {
+            q: "Which software is primarily used to browse the internet?",
+            options: ["Microsoft Word", "Google Chrome", "Adobe Photoshop", "VLC Media Player"],
+            answer: 1
+          },
+          {
+            q: "Who is widely known as the 'Father of the Computer'?",
+            options: ["Alan Turing", "Bill Gates", "Charles Babbage", "Steve Jobs"],
+            answer: 2
+          },
+          {
+            q: "How many bits make 1 Byte?",
+            options: ["4 bits", "8 bits", "16 bits", "32 bits"],
+            answer: 1
+          },
+          {
+            q: "What does WWW stand for?",
+            options: ["World Wide Web", "World Web Window", "Wide World Web", "Web World Wide"],
+            answer: 0
+          }
+        ]
+      },
+      {
+        level: 2,
+        name: "Level 2: Intermediate",
+        badgeClass: "badge-medium",
+        passPercent: 60,
+        description: "Operating systems, memory types, binary conversion, and networking basics. Score at least 60% (6/10) to unlock Level 3.",
+        questions: [
+          {
+            q: "Which type of memory is non-volatile and retains data even when the power is turned off?",
+            options: ["RAM", "Cache Memory", "ROM", "CPU Register"],
+            answer: 2
+          },
+          {
+            q: "What does HTTP stand for?",
+            options: ["HyperText Transfer Protocol", "High Transfer Text Process", "Hyperlink Tracking Text Protocol", "Host Terminal Transfer Protocol"],
+            answer: 0
+          },
+          {
+            q: "Which part of the CPU performs mathematical calculations and logical comparisons?",
+            options: ["Control Unit (CU)", "Arithmetic Logic Unit (ALU)", "Memory Unit (MU)", "Bus Interface Unit"],
+            answer: 1
+          },
+          {
+            q: "What is the main function of an Operating System (OS)?",
+            options: ["To design 3D graphics", "To manage hardware and software resources", "To browse websites only", "To replace the computer's RAM"],
+            answer: 1
+          },
+          {
+            q: "Which storage device uses flash memory and has no moving mechanical parts?",
+            options: ["Hard Disk Drive (HDD)", "Floppy Disk", "Solid State Drive (SSD)", "Optical Disc (DVD)"],
+            answer: 2
+          },
+          {
+            q: "What does GUI stand for in computing?",
+            options: ["General User Integration", "Graphical User Interface", "Global Utility Index", "Guided Unit Interaction"],
+            answer: 1
+          },
+          {
+            q: "In the binary number system, what is the decimal value of 1010?",
+            options: ["8", "10", "12", "14"],
+            answer: 1
+          },
+          {
+            q: "What does BIOS stand for?",
+            options: ["Binary Input Output System", "Basic Input Output System", "Basic Integrated Operating Software", "Boot Interface Operating System"],
+            answer: 1
+          },
+          {
+            q: "Which of the following is an open-source operating system?",
+            options: ["Windows 11", "macOS", "Linux", "iOS"],
+            answer: 2
+          },
+          {
+            q: "What is the primary purpose of a Firewall in a computer network?",
+            options: ["To cool down the processor", "To increase internet download speed", "To monitor and control incoming and outgoing network traffic for security", "To compress large video files"],
+            answer: 2
+          }
+        ]
+      },
+      {
+        level: 3,
+        name: "Level 3: Core / Technical",
+        badgeClass: "badge-hard",
+        passPercent: 50,
+        description: "Core architecture, OS scheduling, networking protocols, and system internals. Score at least 50% (5/10) to complete the quiz!",
+        questions: [
+          {
+            q: "Which layer of the OSI model is responsible for routing packets between different networks?",
+            options: ["Data Link Layer", "Network Layer", "Transport Layer", "Session Layer"],
+            answer: 1
+          },
+          {
+            q: "Which CPU scheduling algorithm executes processes strictly in the order they arrive in the ready queue?",
+            options: ["Round Robin (RR)", "Shortest Job Next (SJN)", "First-Come, First-Served (FCFS)", "Priority Scheduling"],
+            answer: 2
+          },
+          {
+            q: "What is the primary role of DNS (Domain Name System)?",
+            options: ["Encrypting web traffic", "Translating human-readable domain names into IP addresses", "Assigning MAC addresses to network cards", "Managing SQL database queries"],
+            answer: 1
+          },
+          {
+            q: "Which memory type is the fastest and located inside the CPU cores?",
+            options: ["DRAM", "SSD", "CPU Registers", "Virtual Memory"],
+            answer: 2
+          },
+          {
+            q: "What is a 'Deadlock' in an operating system?",
+            options: ["When the CPU overheats and shuts down", "A state where two or more processes wait indefinitely for resources held by each other", "When the hard drive runs out of free space", "A type of malware that locks the keyboard"],
+            answer: 1
+          },
+          {
+            q: "Which transport protocol is connection-oriented and guarantees reliable, ordered delivery of data?",
+            options: ["UDP", "ICMP", "TCP", "ARP"],
+            answer: 2
+          },
+          {
+            q: "What is the standard size of an IPv4 address?",
+            options: ["16 bits", "32 bits", "64 bits", "128 bits"],
+            answer: 1
+          },
+          {
+            q: "What does 'Virtual Memory' allow an operating system to do?",
+            options: ["Run 3D games without a graphics card", "Use a portion of secondary storage (disk) as an extension of RAM", "Connect to Wi-Fi without a network adapter", "Store files permanently inside CPU cache"],
+            answer: 1
+          },
+          {
+            q: "In computer architecture, what is the function of the Program Counter (PC) register?",
+            options: ["Counts how many programs are installed", "Holds the memory address of the next instruction to be executed", "Stores the final output of arithmetic operations", "Measures the CPU clock frequency"],
+            answer: 1
+          },
+          {
+            q: "What is the main difference between a Compiler and an Interpreter?",
+            options: [
+              "A compiler translates the entire source code before execution, while an interpreter translates and executes line-by-line",
+              "An interpreter is used only for hardware drivers",
+              "A compiler cannot detect syntax errors",
+              "There is no difference; both perform the exact same process"
+            ],
+            answer: 0
+          }
+        ]
+      }
+    ];
+
+    // State
+    let unlockedLevel = 1;
+    let levelScores = { 1: null, 2: null, 3: null };
+    let currentLevelIndex = 0;
+    let currentQuestionIndex = 0;
+    let selectedOption = null;
+    let userAnswers = [];
+
+    // DOM Elements
+    const mainHeader = document.getElementById("main-header");
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const loaderScreen = document.getElementById("loader-screen");
+    const homeScreen = document.getElementById("home-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const goBtn = document.getElementById("go-btn");
+    const loaderBarFill = document.getElementById("loader-bar-fill");
+    const loaderPercent = document.getElementById("loader-percent");
+    const loaderStatus = document.getElementById("loader-status");
+
+    const levelsGrid = document.getElementById("levels-grid");
+    const quizLevelBadge = document.getElementById("quiz-level-badge");
+    const quizLevelTitle = document.getElementById("quiz-level-title");
+    const questionCounter = document.getElementById("question-counter");
+    const progressBarFill = document.getElementById("progress-bar-fill");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const nextBtn = document.getElementById("next-btn");
+    const quitBtn = document.getElementById("quit-btn");
+
+    const resultLevelBadge = document.getElementById("result-level-badge");
+    const scoreCircle = document.getElementById("score-circle");
+    const scorePercentEl = document.getElementById("score-percent");
+    const scoreFractionEl = document.getElementById("score-fraction");
+    const resultMessage = document.getElementById("result-message");
+    const resultSub = document.getElementById("result-sub");
+    const nextLevelBtn = document.getElementById("next-level-btn");
+    const retryLevelBtn = document.getElementById("retry-level-btn");
+    const toggleReviewBtn = document.getElementById("toggle-review-btn");
+    const homeBtn = document.getElementById("home-btn");
+    const reviewSection = document.getElementById("review-section");
+
+    // GO!! Button -> Smooth Loading Transition -> Opens Level 1 Questions
+    goBtn.addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      loaderScreen.classList.remove("hidden");
+
+      const statusMessages = [
+        "Initializing Tech Environment...",
+        "Loading Computer Basics Modules...",
+        "Preparing Level 1 Questions...",
+        "Ready to Start!"
+      ];
+
+      let progress = 0;
+      loaderBarFill.style.width = "0%";
+      loaderPercent.textContent = "0%";
+      loaderStatus.textContent = statusMessages[0];
+
+      const interval = setInterval(() => {
+        progress += 5;
+        if (progress > 100) progress = 100;
+
+        loaderBarFill.style.width = `${progress}%`;
+        loaderPercent.textContent = `${progress}%`;
+
+        if (progress >= 30 && progress < 65) {
+          loaderStatus.textContent = statusMessages[1];
+        } else if (progress >= 65 && progress < 95) {
+          loaderStatus.textContent = statusMessages[2];
+        } else if (progress >= 95) {
+          loaderStatus.textContent = statusMessages[3];
+        }
+
+        if (progress === 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            loaderScreen.classList.add("hidden");
+            mainHeader.classList.remove("hidden");
+            startLevel(0);
+          }, 280);
+        }
+      }, 65);
+    });
+
+    function renderHome() {
+      welcomeScreen.classList.add("hidden");
+      loaderScreen.classList.add("hidden");
+      mainHeader.classList.remove("hidden");
+      homeScreen.classList.remove("hidden");
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+
+      levelsGrid.innerHTML = "";
+      quizData.forEach((lvl, idx) => {
+        const isUnlocked = lvl.level <= unlockedLevel;
+        const bestScore = levelScores[lvl.level];
+        const passed = bestScore !== null && bestScore >= lvl.passPercent;
+
+        let statusHtml = "";
+        if (passed) {
+          statusHtml = `<div class="status-text status-passed">&#10004; Passed (Best: ${bestScore}%)</div>`;
+        } else if (isUnlocked) {
+          statusHtml = `<div class="status-text status-ready">&#9654; Unlocked &bull; Pass: ${lvl.passPercent}%</div>`;
+        } else {
+          statusHtml = `<div class="status-text status-locked">&#128274; Pass Level ${lvl.level - 1} to unlock</div>`;
+        }
+
+        const card = document.createElement("div");
+        card.className = `level-card ${isUnlocked ? "unlocked" : "locked"}`;
+        card.innerHTML = `
+          <div>
+            <span class="badge ${lvl.badgeClass}">10 Questions</span>
+            <h3>${lvl.name}</h3>
+            <p>${lvl.description}</p>
+          </div>
+          <div>
+            ${statusHtml}
+            <button class="btn" style="width:100%;" ${isUnlocked ? "" : "disabled"} onclick="startLevel(${idx})">
+              ${passed ? "Retake Level" : isUnlocked ? "Start Level " + lvl.level : "Locked"}
+            </button>
+          </div>
+        `;
+        levelsGrid.appendChild(card);
+      });
+    }
+
+    function startLevel(index) {
+      currentLevelIndex = index;
+      currentQuestionIndex = 0;
+      userAnswers = [];
+      selectedOption = null;
+
+      welcomeScreen.classList.add("hidden");
+      loaderScreen.classList.add("hidden");
+      homeScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      mainHeader.classList.remove("hidden");
+      quizScreen.classList.remove("hidden");
+
+      const lvl = quizData[currentLevelIndex];
+      quizLevelBadge.className = `badge ${lvl.badgeClass}`;
+      quizLevelBadge.textContent = `Pass Mark: ${lvl.passPercent}%`;
+      quizLevelTitle.textContent = lvl.name;
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const lvl = quizData[currentLevelIndex];
+      const qObj = lvl.questions[currentQuestionIndex];
+      const total = lvl.questions.length;
+
+      selectedOption = null;
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentQuestionIndex === total - 1 ? "Submit & View Score" : "Next Question";
+
+      questionCounter.textContent = `Question ${currentQuestionIndex + 1} / ${total}`;
+      progressBarFill.style.width = `${(currentQuestionIndex / total) * 100}%`;
+      questionText.textContent = `${currentQuestionIndex + 1}. ${qObj.q}`;
+
+      optionsList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      qObj.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectOption(i, btn);
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function selectOption(index, btnElement) {
+      selectedOption = index;
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+      btnElement.classList.add("selected");
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (selectedOption === null) return;
+      userAnswers.push(selectedOption);
+
+      const total = quizData[currentLevelIndex].questions.length;
+      if (currentQuestionIndex < total - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    quitBtn.addEventListener("click", renderHome);
+    homeBtn.addEventListener("click", renderHome);
+
+    retryLevelBtn.addEventListener("click", () => startLevel(currentLevelIndex));
+
+    nextLevelBtn.addEventListener("click", () => {
+      if (currentLevelIndex + 1 < quizData.length) {
+        startLevel(currentLevelIndex + 1);
+      }
+    });
+
+    toggleReviewBtn.addEventListener("click", () => {
+      reviewSection.classList.toggle("hidden");
+      toggleReviewBtn.textContent = reviewSection.classList.contains("hidden") ? "Review Answers" : "Hide Review";
+    });
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      reviewSection.classList.add("hidden");
+      toggleReviewBtn.textContent = "Review Answers";
+
+      const lvl = quizData[currentLevelIndex];
+      const total = lvl.questions.length;
+      let correctCount = 0;
+
+      reviewSection.innerHTML = "<h3 style='margin-bottom:14px;'>Answer Review</h3>";
+
+      lvl.questions.forEach((qObj, idx) => {
+        const userChoice = userAnswers[idx];
+        const isCorrect = userChoice === qObj.answer;
+        if (isCorrect) correctCount++;
+
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+        item.innerHTML = `
+          <div class="review-q">${idx + 1}. ${qObj.q}</div>
+          <div class="review-ans">
+            Your Answer: <span class="${isCorrect ? "text-green" : "text-red"}">${qObj.options[userChoice]}</span><br/>
+            ${isCorrect ? "" : `Correct Answer: <span class="text-green">${qObj.options[qObj.answer]}</span>`}
+          </div>
+        `;
+        reviewSection.appendChild(item);
+      });
+
+      const percent = Math.round((correctCount / total) * 100);
+      const passed = percent >= lvl.passPercent;
+
+      if (levelScores[lvl.level] === null || percent > levelScores[lvl.level]) {
+        levelScores[lvl.level] = percent;
+      }
+
+      if (passed && lvl.level < quizData.length && unlockedLevel < lvl.level + 1) {
+        unlockedLevel = lvl.level + 1;
+      }
+
+      resultLevelBadge.className = `badge ${lvl.badgeClass}`;
+      resultLevelBadge.textContent = `${lvl.name} Completed`;
+
+      scorePercentEl.textContent = `${percent}%`;
+      scoreFractionEl.textContent = `${correctCount} / ${total} Correct`;
+
+      if (passed) {
+        scoreCircle.className = "score-circle pass";
+        resultMessage.className = "result-message msg-pass";
+
+        if (lvl.level === 3) {
+          resultMessage.textContent = "Great! You are Selected For This Tech Zen IT Computer Class";
+          resultSub.textContent = `You scored ${percent}% in Level 3 (required: ${lvl.passPercent}%) and successfully passed all 3 levels!`;
+          nextLevelBtn.classList.add("hidden");
+        } else {
+          resultMessage.textContent = `Awesome! Level ${lvl.level} Passed!`;
+          resultSub.textContent = `You met the ${lvl.passPercent}% requirement. Level ${lvl.level + 1} is now unlocked!`;
+          nextLevelBtn.classList.remove("hidden");
+          nextLevelBtn.textContent = `Start Level ${lvl.level + 1} →`;
+        }
+      } else {
+        nextLevelBtn.classList.add("hidden");
+
+        if (lvl.level === 3) {
+          scoreCircle.className = "score-circle partial";
+          resultMessage.className = "result-message msg-partial";
+          resultMessage.textContent = "You are Selected but You have to Need More Practices.";
+          resultSub.textContent = `You passed Level 1 & Level 2, and scored ${percent}% in Level 3 (required: ${lvl.passPercent}%).`;
+        } else if (lvl.level === 2) {
+          scoreCircle.className = "score-circle fail";
+          resultMessage.className = "result-message msg-fail";
+          resultMessage.textContent = "Sorry! Better Luck Next Time";
+          resultSub.textContent = `You passed Level 1, but scored ${percent}% in Level 2 (required: ${lvl.passPercent}%).`;
+        } else {
+          scoreCircle.className = "score-circle fail";
+          resultMessage.className = "result-message msg-fail";
+          resultMessage.textContent = "Sorry! You need more practice. You're not ready for this Tech Zen IT Computer Class.";
+          resultSub.textContent = `You scored ${percent}% in Level 1 (required: ${lvl.passPercent}%).`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
