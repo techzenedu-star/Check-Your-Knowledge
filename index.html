@@ -962,10 +962,21 @@
       }
     ];
 
+    // Fisher-Yates Shuffle (only shuffles questions order; numbering stays 1 to 10)
+    function shuffleQuestions(questionsArray) {
+      const shuffled = [...questionsArray];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
     // State
     let unlockedLevel = 1;
     let levelScores = { 1: null, 2: null, 3: null };
     let currentLevelIndex = 0;
+    let currentQuestions = [];
     let currentQuestionIndex = 0;
     let selectedOption = null;
     let userAnswers = [];
@@ -1013,7 +1024,7 @@
       const statusMessages = [
         "Initializing Tech Environment...",
         "Loading Computer Basics Modules...",
-        "Preparing Level 1 Questions...",
+        "Shuffling Level 1 Questions...",
         "Ready to Start!"
       ];
 
@@ -1092,6 +1103,7 @@
 
     function startLevel(index) {
       currentLevelIndex = index;
+      currentQuestions = shuffleQuestions(quizData[currentLevelIndex].questions);
       currentQuestionIndex = 0;
       userAnswers = [];
       selectedOption = null;
@@ -1112,9 +1124,8 @@
     }
 
     function renderQuestion() {
-      const lvl = quizData[currentLevelIndex];
-      const qObj = lvl.questions[currentQuestionIndex];
-      const total = lvl.questions.length;
+      const qObj = currentQuestions[currentQuestionIndex];
+      const total = currentQuestions.length;
 
       selectedOption = null;
       nextBtn.disabled = true;
@@ -1147,7 +1158,7 @@
       if (selectedOption === null) return;
       userAnswers.push(selectedOption);
 
-      const total = quizData[currentLevelIndex].questions.length;
+      const total = currentQuestions.length;
       if (currentQuestionIndex < total - 1) {
         currentQuestionIndex++;
         renderQuestion();
@@ -1179,12 +1190,12 @@
       toggleReviewBtn.textContent = "Review Answers";
 
       const lvl = quizData[currentLevelIndex];
-      const total = lvl.questions.length;
+      const total = currentQuestions.length;
       let correctCount = 0;
 
       reviewSection.innerHTML = "<h3 style='margin-bottom:14px;'>Answer Review</h3>";
 
-      lvl.questions.forEach((qObj, idx) => {
+      currentQuestions.forEach((qObj, idx) => {
         const userChoice = userAnswers[idx];
         const isCorrect = userChoice === qObj.answer;
         if (isCorrect) correctCount++;
